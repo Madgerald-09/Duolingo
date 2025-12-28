@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duolingo - The Free, Fun, and Effective Way to Learn</title>
+    
+    <!-- Using Nunito font to match Duolingo's rounded, friendly typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --green-light: #89E219;
+            --green: #58CC02;
+            --green-dark: #46a302;
+            --green-shadow: rgba(88, 204, 2, 0.4);
+            
+            --blue-light: #4FC4F7;
+            --blue: #1CB0F6;
+            --blue-dark: #1899D6;
+            
+            --red-light: #FF7B7B;
+            --red: #FF4B4B;
+            --red-dark: #D42C2C;
+
+            --grey-dark: #3C3C3C;
+            --grey-light: #E5E5E5;
+            --white: #ffffff;
+            --off-white: #F7F7F7;
+            
+            --border-radius: 16px;
+            --btn-border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--grey-dark);
+            background-color: var(--white);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--grey-dark);
+            font-weight: 700;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- UI COMPONENTS --- */
+        
+        /* The Signature 3D Button Style */
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-radius: var(--btn-border-radius);
+            cursor: pointer;
+            border: 2px solid transparent;
+            border-bottom-width: 4px; /* Creates 3D depth */
+            transition: all 0.1s ease;
+            text-align: center;
+        }
+
+        .btn-green {
+            background-color: var(--green);
+            border-color: var(--green); /* Top/Left/Right */
+            border-bottom-color: var(--green-dark); /* Shadow at bottom */
+            color: var(--white);
+        }
+
+        .btn-green:hover {
+            background-color: var(--green-light);
+            border-color: var(--green-light);
+            border-bottom-color: var(--green-dark);
+        }
+
+        .btn-green:active {
+            transform: translateY(2px); /* Press down effect */
+            border-bottom-width: 2px;
+        }
+
+        .btn-blue {
+            background-color: var(--blue);
+            border-color: var(--blue);
+            border-bottom-color: var(--blue-dark);
+            color: var(--white);
+        }
+
+        .btn-blue:hover {
+            background-color: var(--blue-light);
+            border-color: var(--blue-light);
+            border-bottom-color: var(--blue-dark);
+        }
+
+        .btn-blue:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--grey-dark);
+            border-bottom-width: 4px;
+            border-bottom-color: var(--grey-dark);
+            color: var(--grey-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--grey-light);
+            border-color: var(--grey-dark);
+        }
+
+        .btn-outline:active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- HEADER / NAVBAR --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--white);
+            border-bottom: 2px solid var(--grey-light);
+            height: 70px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--green);
+            letter-spacing: -1px;
+        }
+
+        /* Desktop Nav */
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links li a {
+            font-size: 1rem;
+            color: var(--grey-dark);
+        }
+
+        .nav-links li a:hover {
+            color: var(--green);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .site-btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Menu Toggle */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 60px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            min-height: 500px;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--grey-dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: var(--grey-dark);
+        }
+
+        /* Language Dropdown */
+        .dropdown-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .dropdown-btn {
+            width: 100%;
+            max-width: 300px;
+            background: var(--white);
+            border: 2px solid var(--grey-dark);
+            border-bottom-width: 4px;
+            border-radius: var(--btn-border-radius);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .dropdown-btn:active, .dropdown-btn.active {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        .flag-icon {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        /* Dropdown List */
+        .dropdown-menu {
+            position: absolute;
+            top: 110%;
+            left: 0;
+            width: 100%;
+            max-width: 300px;
+            background: var(--white);
+            border: 2px solid var(--grey-light);
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: none; /* Hidden by default */
+            z-index: 10;
+            overflow: hidden;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .dropdown-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--off-white);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-illustration {
+            max-width: 100%;
+            height: auto;
+            /* Simple bounce animation to mimic Duo floating */
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* --- FEATURES SECTION --- */
+        .features {
+            background-color: var(--off-white);
+            padding: 80px 0;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            align-items: center;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border: 2px solid var(--grey-light);
+            border-bottom-width: 6px; /* 3D effect for card */
+            border-radius: var(--border-radius);
+            padding: 30px;
+            transition: transform 0.2s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--blue-light);
+        }
+
+        .feature-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--blue);
+        }
+
+        .feature-card p {
+            font-size: 1.1rem;
+            color: var(--grey-dark);
+        }
+
+        .feature-large {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .feature-large h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .feature-large ul {
+            margin-top: 20px;
+        }
+
+        .feature-large li {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .check-icon {
+            color: var(--green);
+            margin-right: 10px;
+            font-size: 1.4rem;
+            font-weight: 900;
+        }
+
+        /* --- POPULAR SECTION --- */
+        .popular-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .popular-header {
+            margin-bottom: 40px;
+        }
+
+        .popular-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .language-bubbles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .lang-bubble {
+            background: var(--white);
+            border: 2px solid var(--grey-light);
+            border-bottom-width: 6px;
+            border-radius: 50px; /* Pill shape */
+            padding: 15px 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.1s;
+        }
+
+        .lang-bubble:hover {
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .lang-bubble:active {
+            transform: translateY(2px);
+            border-bottom-width: 4px;
+        }
+
+        /* --- CTA BOTTOM --- */
+        .bottom-cta {
+            background-color: var(--green);
+            padding: 80px 0;
+            text-align: center;
+            color: var(--white);
+            border-bottom: 6px solid var(--green-dark);
+        }
+
+        .bottom-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--off-white);
+            padding: 60px 0 20px;
+            border-top: 2px solid var(--grey-light);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: var(--grey-dark);
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            font-weight: 600;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--green);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 40px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-links {
+                display: none; /* Hide desktop nav */
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                gap: 15px;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .site-btn.desktop-only {
+                display: none;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">duolingo</a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Why Duolingo?</a></li>
+                <li><a href="#">Schools</a></li>
+                <li><a href="#">Business</a></li>
+                <li><a href="#">Math</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                <a href="#" class="site-btn btn desktop-only" style="border:none; padding-left:0;">SITE LANGUAGE:</a>
+                <a href="#" class="site-btn btn" style="border:none;">LOGIN</a>
+                <a href="#" class="site-btn btn btn-green">GET STARTED</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="container hero">
+            <div class="hero-content">
+                <h1>The free, fun, and effective way to learn a language!</h1>
+                
+                <div class="dropdown-container">
+                    <div class="dropdown-btn" id="langDropdownBtn">
+                        <span id="selectedLang">I want to learn...</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="dropdown-menu" id="langMenu">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <a href="#" class="btn btn-green" style="width: 100%; max-width: 300px; font-size: 1.1rem;">GET STARTED</a>
+                
+                <div style="margin-top: 20px; font-size: 0.9rem; color: #777;">
+                    *Super fun, trust us.*
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <!-- Using a placeholder image but applying CSS to make it look like the mascot -->
+                <img src="https://picsum.photos/seed/duoowl/400/400" alt="Duo Mascot" class="hero-illustration" style="border-radius: 50%; border: 4px solid var(--green); width: 350px; height: 350px; object-fit: cover;">
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container feature-grid">
+                <div class="feature-card">
+                    <h3>Effectiveness</h3>
+                    <p>Personalized learning combined with frequent tests helps you remember what you've learned.</p>
+                    <div style="margin-top: 20px; text-align: center;">
+                         <!-- Simple CSS Bar Chart visualization -->
+                         <div style="height: 20px; background: #eee; border-radius: 10px; overflow: hidden; margin-bottom: 10px;">
+                             <div style="width: 85%; height: 100%; background: var(--green);"></div>
+                         </div>
+                         <span style="font-size: 0.8rem; font-weight: 700;">34 hours of Duolingo = 1 university semester</span>
+                    </div>
+                </div>
+                
+                <div class="feature-large">
+                    <h2>Stay motivated</h2>
+                    <p>We make it easy to form a habit of language learning, with game-like features, fun challenges, and reminders from our friendly mascot, Duo.</p>
+                    
+                    <ul>
+                        <li><span class="check-icon">✓</span> Earn points</li>
+                        <li><span class="check-icon">✓</span> Race against the clock</li>
+                        <li><span class="check-icon">✓</span> Level up</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Languages -->
+        <section class="popular-section container">
+            <div class="popular-header">
+                <h2>Choose a language</h2>
+                <p>With our free mobile app or web and everyone in between.</p>
+            </div>
+            
+            <div class="language-bubbles">
+                <div class="lang-bubble">🇪🇸 Spanish</div>
+                <div class="lang-bubble">🇫🇷 French</div>
+                <div class="lang-bubble">🇯🇵 Japanese</div>
+                <div class="lang-bubble">🇩🇪 German</div>
+                <div class="lang-bubble">🇮🇹 Italian</div>
+                <div class="lang-bubble">🇰🇷 Korean</div>
+                <div class="lang-bubble">🇨🇳 Chinese</div>
+                <div class="lang-bubble">🇷🇺 Russian</div>
+                <div class="lang-bubble">🇵🇹 Portuguese</div>
+                <div class="lang-bubble">🇮🇳 Hindi</div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="bottom-cta">
+            <div class="container">
+                <h2>Learning a language on Duolingo is completely free!</h2>
+                <a href="#" class="btn btn-blue" style="font-size: 1.2rem; padding: 1rem 2.5rem; background: white; color: var(--blue); border-bottom-color: #ccc;">START LEARNING</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Duolingo</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#">Courses</a></li>
+                        <li><a href="#">Schools</a></li>
+                        <li><a href="#">Math</a></li>
+                        <li><a href="#">Duolingo ABC</a></li>
+                        <li><a href="#">Duolingo English Test</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Apps</h4>
+                    <ul>
+                        <li><a href="#">iPhone</a></li>
+                        <li><a href="#">iPad</a></li>
+                        <li><a href="#">Android</a></li>
+                        <li><a href="#">Windows Phone</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Support Forums</a></li>
+                        <li><a href="#">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div>© 2023 Duolingo. All rights reserved.</div>
+                <div>
+                    <span style="margin: 0 10px;">🐦</span>
+                    <span style="margin: 0 10px;">📘</span>
+                    <span style="margin: 0 10px;">📷</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- 1. Language Dropdown Logic ---
+            const languages = [
+                { code: 'en', name: 'English', flag: '🇺🇸' },
+                { code: 'es', name: 'Spanish', flag: '🇪🇸' },
+                { code: 'fr', name: 'French', flag: '🇫🇷' },
+                { code: 'de', name: 'German', flag: '🇩🇪' },
+                { code: 'ja', name: 'Japanese', flag: '🇯🇵' },
+                { code: 'it', name: 'Italian', flag: '🇮🇹' },
+                { code: 'ko', name: 'Korean', flag: '🇰🇷' },
+                { code: 'zh', name: 'Chinese', flag: '🇨🇳' },
+                { code: 'ru', name: 'Russian', flag: '🇷🇺' },
+                { code: 'pt', name: 'Portuguese', flag: '🇵🇹' },
+                { code: 'hi', name: 'Hindi', flag: '🇮🇳' }
+            ];
+
+            const dropdownBtn = document.getElementById('langDropdownBtn');
+            const dropdownMenu = document.getElementById('langMenu');
+            const selectedLangSpan = document.getElementById('selectedLang');
+            const arrow = dropdownBtn.querySelector('.arrow');
+
+            // Populate Dropdown
+            languages.forEach(lang => {
+                const item = document.createElement('div');
+                item.className = 'dropdown-item';
+                item.innerHTML = `<span style="margin-right:10px;">${lang.flag}</span> ${lang.name}`;
+                item.addEventListener('click', () => {
+                    selectLanguage(lang);
+                });
+                dropdownMenu.appendChild(item);
+            });
+
+            // Toggle Dropdown
+            dropdownBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isShown = dropdownMenu.classList.contains('show');
+                
+                if (isShown) {
+                    dropdownMenu.classList.remove('show');
+                    dropdownBtn.classList.remove('active');
+                    arrow.style.transform = 'rotate(0deg)';
+                } else {
+                    dropdownMenu.classList.add('show');
+                    dropdownBtn.classList.add('active');
+                    arrow.style.transform = 'rotate(180deg)';
+                }
+            });
+
+            // Close Dropdown when clicking outside
+            document.addEventListener('click', () => {
+                dropdownMenu.classList.remove('show');
+                dropdownBtn.classList.remove('active');
+                arrow.style.transform = 'rotate(0deg)';
+            });
+
+            function selectLanguage(lang) {
+                selectedLangSpan.innerHTML = `<span class="flag-icon">${lang.flag}</span> ${lang.name}`;
+                // In a real app, this would redirect or change content
+                console.log(`Selected Language: ${lang.name}`);
+            }
+
+
+            // --- 2. Mobile Menu Logic ---
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const navLinks = document.getElementById('navLinks');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+            });
+
+            // --- 3. Button Ripple/Active Effects (Enhancing the CSS) ---
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(btn => {
+                btn.addEventListener('mousedown', () => {
+                    btn.style.transform = 'translateY(2px)';
+                });
+                btn.addEventListener('mouseup', () => {
+                    btn.style.transform = 'translateY(0)';
+                });
+                btn.addEventListener('mouseleave', () => {
+                    btn.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
